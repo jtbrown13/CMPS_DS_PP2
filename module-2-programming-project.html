@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CMPS 260: Module 2 Programming Project</title>
+<style>* { font-family: monospace; }</style>
+<script>
+
+// NOTE: You must implement the data structures using the prototype approach.
+//       This is not what the book uses, so you have to convert it.
+//       See also: https://it.pointpark.edu/tutorials/no-prototype-vs-prototype/
+
+// NOTE: Please review the following links regularly:
+//       https://it.pointpark.edu/tutorials/arrays-vs-objects/
+//       https://it.pointpark.edu/tutorials/no-prototype-vs-prototype/
+//       https://it.pointpark.edu/tutorials/implementation-vs-interface/
+
+
+
+//---------//
+// Project //
+//---------//
+console.log("Project");
+
+// 1. Implement the stack data structure using the prototype.
+function Stack() {
+  this.items = [];
+}
+
+Stack.prototype.push = function(element) {
+  this.items.push(element);
+};
+
+Stack.prototype.pop = function() {
+  return this.items.pop();
+};
+
+Stack.prototype.peek = function() {
+  return this.items[this.items.length - 1];
+};
+
+Stack.prototype.isEmpty = function() {
+  return this.items.length === 0;
+};
+
+Stack.prototype.size = function() {
+  return this.items.length;
+};
+
+Stack.prototype.clear = function() {
+  this.items = [];
+};
+
+// 2. It is possible to use a stack to check if the number of parentheses in a
+//    string is balanced, meaning there are as many opening parentheses as
+//    closing ones. In addition, we can also make sure that each opening
+//    parenthesis precedes a closing parenthesis. Implement this algorithm.
+//    HINT: When encountering '(' push to the stack and when encountering ')'
+//    pop from the stack.
+
+function isBalanced(str) {
+  // check the parentheses in str
+  const stack = new Stack();
+
+  for (let i = 0; i <str.length; i++){
+    let char = str[i];
+    if (char === '(') {
+      stack.push(char);
+    }
+    else if (char === ")") {
+      if (stack.isEmpty()) {
+        return false;
+      }
+      stack.pop();
+    }
+  }
+  return stack.isEmpty();
+}
+
+// 3. Write a simple test program that shows your implementation in the
+//    previous question works.
+console.log("PART 1 TEST");
+console.log("testing ()()", isBalanced("()()"));
+console.log("testing ()(", isBalanced("()("));
+console.log("testing (()", isBalanced("(()"));
+console.log("testing (())", isBalanced("(())"));
+console.log("testing '   '", isBalanced("    "));
+
+// 4. Implement the queue data structure using the prototype.
+
+function Queue() {
+  this.items = [];
+}
+
+Queue.prototype.enqueue = function(element) {
+  this.items.push(element);
+};
+
+Queue.prototype.dequeue = function() {
+  return this.items.shift();
+};
+
+Queue.prototype.peek = function() {
+  return this.items[0];
+};
+
+Queue.prototype.isEmpty = function() {
+  return this.items.length === 0;
+};
+
+Queue.prototype.size = function() {
+  return this.items.length;
+};
+
+Queue.prototype.print = function() {
+  console.log(this.items);
+};
+
+// 5. Create a queue that stores edibles, that can be either fruits or
+//    vegetables. Use the constructor below to create the edible and store a
+//    few of each kind in the queue (at least 3 of each).
+
+function Edible(name, isFruit) {
+  this.name = name;
+  this.isFruit = isFruit; // if not fruit, it must be a vegetable
+  this.toString = function() {
+    return "Edible: " + this.name + " Fruit: " + this.isFruit;
+  };
+}
+
+// ... put your code here ...
+const edibles = new Queue();
+
+const apple = new Edible("apple", true);
+const orange = new Edible("orange", true);
+const grape = new Edible("grape", true);
+
+const cabbage = new Edible("cabbage", false);
+const pepper = new Edible("pepper", false);
+const lettuce = new Edible("lettuce", false);
+
+edibles.enqueue(apple);
+edibles.enqueue(cabbage);
+edibles.enqueue(orange);
+edibles.enqueue(pepper);
+edibles.enqueue(grape);
+edibles.enqueue(lettuce);
+// edibles.print();
+
+// 6. Create two more queues: one for fruits and one for vegetables. For this
+//    question, only create them (and leave them empty).
+const fruitEdibles = new Queue();
+const vegEdibles = new Queue();
+
+// 7. Dequeue all the elements from the edible queue and enqueue them in the
+//    appropriate queue, either for fruits or vegetables.
+while (!edibles.isEmpty()) {
+  let listEdibles = edibles.dequeue();
+
+  if (listEdibles.isFruit) {
+    fruitEdibles.enqueue(listEdibles);
+  } else {
+    vegEdibles.enqueue(listEdibles);
+  }
+}
+
+// 8. Print the final contents to the console, showing that your code works.
+for (let i = 0; i <fruitEdibles.size(); i++) {
+  console.log(fruitEdibles.items[i].toString());
+}
+for (let i = 0; i <vegEdibles.size(); i++) {
+  console.log(vegEdibles.items[i].toString());
+}
+
+
+
+</script>
+</head>
+<body>
+  See console!
+</body>
+</html>
